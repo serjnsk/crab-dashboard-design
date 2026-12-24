@@ -1130,6 +1130,43 @@ body.ai-open .home-page td.hname .scount{min-width:0;overflow:hidden;text-overfl
 .sm-list .serp-row{height:74px;overflow:hidden}
 .sm-list .serp-row{padding:8px 14px}
 .sm-list .serp-row.our{padding-left:11px}
+/* категория сайта — отдельная колонка справа от сниппета (при нескольких срезах — справа в строке URL) */
+.sm-seg-l{font-size:11.5px;color:var(--text-3)}
+.sm-seg{display:inline-flex;gap:2px;border:1px solid var(--border);border-radius:8px;padding:2px;background:var(--bg)}
+.sm-seg button{font-size:11.5px;font-weight:650;line-height:1.3;padding:5px 11px;border-radius:6px;color:var(--text-2);white-space:nowrap}
+.sm-seg button:hover{color:var(--text)}
+.sm-seg button.active{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.sm-cat-h{display:flex;align-items:center;gap:7px;flex:none;height:40px;padding:0 14px;border-bottom:1px solid var(--border);white-space:nowrap}
+.sm-act{font-size:11.5px;font-weight:650;color:var(--text-2);background:var(--bg);border:1px solid var(--border);border-radius:7px;padding:5px 10px}
+.sm-act:hover{color:var(--text);border-color:var(--border-strong)}
+.sm-cat-l{font-size:11px;font-weight:650;color:var(--text-2);width:198px;margin-left:auto;padding-left:14px}
+.sm-list .serp-body{flex:1}
+.sm-col.wide .serp-row{padding-right:14px}
+.serp-cat{flex:none;width:198px;align-self:stretch;margin:-8px 0;padding:8px 0 8px 14px;border-left:1px solid var(--border);display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.cat-chip{--c:var(--typ-gray);display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:28px;padding:4px 9px 4px 8px;border-radius:7px;font-size:12px;font-weight:650;line-height:1.3;color:var(--text);background:color-mix(in srgb,var(--c) 32%,var(--surface));text-align:left}
+.cat-chip:hover{background:color-mix(in srgb,var(--c) 40%,var(--surface))}
+.cat-chip .cc-dot{width:9px;height:9px;border-radius:3px;flex:none;background:var(--c);box-shadow:inset 0 0 0 1px rgba(20,30,50,.22)}
+.cat-chip .cc-n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-chip.none{background:transparent;color:var(--text-2);font-weight:550;box-shadow:inset 0 0 0 1px var(--border-strong)}
+.cat-chip.none:hover{background:var(--bg);color:var(--text)}
+.cat-note{font-size:11px;line-height:1.3;color:var(--text-2);padding-left:2px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat-note.diff{color:var(--t20-fg);font-weight:600}
+/* несколько срезов / узкий экран: номер и категория — своя строка над сниппетом, всегда на одном месте */
+.sm-list .serp-row.stack{flex-direction:column;gap:5px;height:104px;padding-top:9px;align-items:stretch}
+.serp-row.stack .serp-body{flex:none}
+.cat-chip .cc-car{flex:none;width:12px;height:12px;margin-right:-2px;opacity:.75;transition:transform .15s}
+.cat-chip:hover .cc-car,.cat-chip.open .cc-car{opacity:1}
+.cat-chip.open .cc-car{transform:rotate(180deg)}
+.cat-chip.open{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 60%,var(--text))}
+@media (prefers-reduced-motion:reduce){.cat-chip .cc-car{transition:none}}
+.serp-meta{display:flex;align-items:center;gap:6px;height:20px;flex:none;min-width:0}
+.serp-meta .serp-pos{width:20px;height:20px;margin:0;border-radius:5px;font-size:10.5px}
+.serp-meta .cat-chip{flex:none;min-height:20px;height:20px;padding:0 8px 0 7px;font-size:11.5px;border-radius:5px;max-width:186px}
+.serp-meta .cc-dot{display:none}
+.serp-meta .cat-note{flex:1 1 0;min-width:0;padding:0}
+.serp-pos.cat{color:#1B2330;opacity:1;box-shadow:inset 0 0 0 1px rgba(20,30,50,.14)}
+#typMenu .tm-why{font-size:11.5px;line-height:1.45;color:var(--text-2);padding:1px 9px 8px;max-width:250px}
+#typMenu .tm-why b{color:var(--text)}
 
 /* ============ СТОИМОСТЬ МОНИТОРИНГОВ (только админы) ============ */
 /* тулбар: группировка 2 уровня + фильтры */
@@ -1901,6 +1938,30 @@ const TYP_META = {
   gray:{name:'Прочие', short:'Проч', color:'var(--typ-gray)'}
 };
 
+/* набор «iGaming - Бренды зеркала» с боевой страницы AI-категоризации */
+const IG_META = {
+  off:{name:'Оф. сайт бренда', short:'Оф. сайт', color:'#F5E400'},
+  mir:{name:'Зеркало / сателлит', short:'Зеркало', color:'#FFB3C1'},
+  rev:{name:'Обзорник', short:'Обзорник', color:'#FCA98B'},
+  soc:{name:'Соцсети', short:'Соцсети', color:'#B4C2FF'},
+  oth:{name:'Прочее', short:'Прочее', color:'#BAC5D3'},
+  fb:{name:'Отзывики, Каталоги', short:'Отзывики', color:'#00E5FF'},
+  tp:{name:'Trustpilot', short:'Trustpilot', color:'#FF99F0'}
+};
+/* демо-выдача ключа «1xbet casino»: ai — категория AI, man — ручная (если есть), why — почему AI так решил */
+const SERP_1XBET = [
+  {ai:'oth', our:true, title:'1xBet: Betting & Casino - Apps on Google Play', dom:'play.google.com', path:'/store/apps/details?id=com.mesh.edge.soft', why:'Правило: play.google.com — магазин приложений'},
+  {ai:'off', title:'https://a.1xbet.com/es/my-casino', dom:'a.1xbet.com', path:'/es/my-casino', why:'Справочник брендов: 1xbet.com — официальный домен'},
+  {ai:'off', title:'Football en ligne ⇒ Regardez les diffusions gratuites de ... - 1xBet', dom:'1xbet.com', path:'/fr/live/football', why:'Справочник брендов: 1xbet.com — официальный домен'},
+  {ai:'oth', man:'rev', title:'Téléchargez 1xbet: Sports Betting & Casino APK pour Android', dom:'apkpure.net', path:'/fr/1xbet-sports-betting-casino/com.exp86s', why:'ИИ по выдаче: каталог APK'},
+  {ai:'off', title:'https://1xbet.mobi/my-casino', dom:'1xbet.mobi', path:'/my-casino', why:'ИИ по странице: вход и регистрация на этом же сайте'},
+  {ai:'mir', title:'Examining the Casino 1xbet - A Detailed Review', dom:'1xbet-fr.click', path:'/', why:'ИИ по выдаче: в домене бренд с добавкой «fr»'},
+  {ai:'oth', title:'Online Casino 1xBet – Platform Features and Gaming Experience', dom:'lestalents.org', path:'/online-casino-1xbet-platform-features-and-gaming-experience/', why:'ИИ по выдаче: сайт не связан с казино'},
+  {ai:'mir', title:"1xBet Casino en France 2026: L'Éclat Visuel des Jeux Inégalé", dom:'1xbet-france.vercel.app', path:'/', why:'ИИ по выдаче: бренд в домене на бесплатном хостинге'},
+  {ai:'mir', title:"1xBet Casino (Avis 2026) | Bonus 100% jusqu'à €1500 + 150 FS", dom:'1xbetcasinofr.shop', path:'/', why:'ИИ по выдаче: в домене бренд с добавкой «casinofr»'},
+  {ai:'oth', our:true, title:'1xbet Casino ™ Site officiel France | Connexion', dom:'google.com', path:'/url?opi=89978449&url=CAESVAHEIkXXVnj7la', why:'ИИ по выдаче: ссылка google.com/url, адрес сайта не виден'}
+].map(r=>({typ:'gray', ...r}));
+
 const WORKSHEET = [
  {name:'Маркетинг', reg:{f:'ru', name:'Москва'}, groups:[
   {
@@ -1936,6 +1997,14 @@ const WORKSHEET = [
     keys:[
       {kw:'directline.pro', typ:{gray:2}, ws:880, wse:720, serp:[], pos:[1,1,1,1,1,1,1,1]},
       {kw:'директлайн агентство', typ:{gray:1,pink:1}, ws:210, wse:90, serp:['map'], pos:[3,3,2,2,1,1,1,1]}
+    ]
+  }
+ ]},
+ {name:'Бренды казино', reg:{f:'fr', name:'Франция'}, groups:[
+  {
+    name:'brand', url:'/', added:'03.11.2025',
+    keys:[
+      {kw:'1xbet casino', typ:{gray:2,pink:1}, ws:70, wse:40, serp:[], pos:[12,13,9,9,1,1,1,1], catSet:IG_META, demoSerp:SERP_1XBET}
     ]
   }
  ]}
@@ -3119,24 +3188,28 @@ function renderDashboard(v){
 
 /* ================= КОНТЕКСТНОЕ МЕНЮ РАЗМЕТКИ ТОПОВ ================= */
 let typMenu = null;
-function showTypMenu(dom, curTyp, x, y){
+function showTypMenu(dom, curTyp, x, y, why, topY){ /* topY — верх метки: если снизу не помещается, список раскрывается вверх */
   if(!typMenu){ typMenu = document.createElement('div'); typMenu.id = 'typMenu'; document.body.appendChild(typMenu); }
-  const active = DOM_TYP[dom] || curTyp;
+  const active = curTyp, ai = serpState.cat==='ai', meta = catMeta(GROUPS[serpState.gi].keys[serpState.ki]);
   typMenu.innerHTML = `<div class="tm-title">Категория сайта · <b>${dom}</b></div>` +
-    Object.entries(TYP_META).map(([key,t])=>
+    (ai && why ? `<div class="tm-why">${AI_FIX[dom] ? 'Исправлено вручную. AI решил иначе: ' : '<b>Почему:</b> '}${esc(why)}</div><div class="am-sep"></div><div class="tm-title">Неверно? Выберите правильную</div>` : '') +
+    Object.entries(meta).map(([key,t])=>
       `<button class="tm-item ${active===key?'active':''}" data-t="${key}"><span class="tm-dot" style="background:${t.color}"></span>${t.name}</button>`).join('') +
     `<div class="am-sep"></div><button class="tm-item tm-cfg">Настроить категории…</button>`;
   typMenu.querySelectorAll('.tm-item[data-t]').forEach(b=> b.onclick = ()=>{
-    DOM_TYP[dom] = b.dataset.t;
+    if(b.dataset.t!==curTyp) (ai ? AI_FIX : DOM_TYP)[dom] = b.dataset.t;
     closeTypMenu();
     renderSerpModal(); /* бейджи домена перекрашиваются во всех колонках */
   });
   typMenu.classList.add('open');
   const W = 230, H = typMenu.offsetHeight || 220;
   typMenu.style.left = Math.min(x, innerWidth - W - 10) + 'px';
-  typMenu.style.top = Math.min(y, innerHeight - H - 10) + 'px';
+  typMenu.style.top = (topY!=null && y + H > innerHeight - 10 && topY - H - 4 >= 10 ? topY - H - 4 : Math.max(10, Math.min(y, innerHeight - H - 10))) + 'px';
 }
-function closeTypMenu(){ if(typMenu) typMenu.classList.remove('open'); }
+function closeTypMenu(){
+  if(typMenu) typMenu.classList.remove('open');
+  document.querySelectorAll('.cat-chip.open').forEach(b=>{ b.classList.remove('open'); b.setAttribute('aria-expanded','false'); });
+}
 
 /* ================= ПОПАП «ВСЕ URL ПО КЛЮЧУ» (страница мониторинга) ================= */
 let kuPop = null;
@@ -3259,6 +3332,12 @@ function ourUrlsFor(k, md){
   return urls;
 }
 function serpForDate(k, md){
+  if(k.demoSerp){ /* готовая выдача: наш первый URL — на своей позиции, остальные слегка меняются местами */
+    const [our, ...rest] = k.demoSerp, p = modalPos(k, md);
+    if(p!==1) for(let s=0;s<md.seed%4;s++){ const i=(s*3)%(rest.length-1); [rest[i],rest[i+1]] = [rest[i+1],rest[i]]; }
+    if(typeof p==='number' && p<=10) rest.splice(p-1, 0, our);
+    return {list: rest.map((r,i)=>({...r, pos:i+1})), ours:[]};
+  }
   const base = [...SERP_TOP.filter(r=>!r.our), ...SERP_TOP2].map(r=>({...r}));
   for(let s=0;s<md.seed;s++){ const i=(s*3)%(base.length-1); const t=base[i]; base[i]=base[i+1]; base[i+1]=t; }
   const our = SERP_TOP.find(r=>r.our);
@@ -3274,18 +3353,39 @@ function serpForDate(k, md){
   return {list: list.slice(0,N).map((r,i)=>({...r, pos:i+1})), ours};
 }
 
-/* разметка топов: категория сайта, назначенная правым кликом по позиции (домен → тип) */
-const DOM_TYP = {};
-function serpColRows(list){
-  return list.map(r0=>{
-    const r = DOM_TYP[r0.dom] ? {...r0, typ:DOM_TYP[r0.dom]} : r0;
+/* категории сайтов в выдаче: ручная разметка и AI живут отдельно, исправления — тоже */
+const DOM_TYP = {};   /* ручная: домен → категория */
+const AI_FIX = {};    /* AI исправлен вручную: домен → категория */
+const catMeta = k => k.catSet || TYP_META;
+function rowCat(k, r){
+  const man = DOM_TYP[r.dom] || (k.catSet ? r.man : r.typ) || null;
+  if(serpState.cat!=='ai') return {cat:man, man};
+  const fix = AI_FIX[r.dom];
+  return {cat: fix || r.ai || r.typ, man, fixed:!!fix, why: r.why || 'ИИ по выдаче: по адресу и заголовку страницы'};
+}
+const CAT_CAR = '<svg class="cc-car" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg>';
+/* чип категории; клик открывает меню с причиной и выбором другой категории */
+function catChip(meta, c, wide){
+  const m = c.cat && meta[c.cat];
+  if(!m) return `<button class="cat-chip none" data-cat aria-haspopup="menu" aria-expanded="false" title="Категория не задана · нажмите, чтобы выбрать"><span class="cc-n">Не задана</span>${CAT_CAR}</button>`;
+  const diff = serpState.cat==='ai' && !c.fixed && c.man && c.man!==c.cat;
+  return `<button class="cat-chip" data-cat aria-haspopup="menu" aria-expanded="false" style="--c:${m.color}" title="${m.name}${diff?` · вручную: ${meta[c.man].name}`:''} · нажмите, чтобы изменить"><span class="cc-dot"></span><span class="cc-n">${m.name}</span>${CAT_CAR}</button>`
+    + (c.fixed ? `<span class="cat-note" title="Исправлено вручную">${wide?'исправлено вручную':'исправлено'}</span>`
+      : diff ? `<span class="cat-note diff" title="Ручная разметка расходится с AI">вручную: ${wide?meta[c.man].name:meta[c.man].short}</span>` : '');
+}
+function serpColRows(k, list, wide){
+  const meta = catMeta(k);
+  return list.map(r=>{
+    const c = rowCat(k, r), m = c.cat && meta[c.cat], chip = catChip(meta, c, wide);
+    const pos = `<span class="serp-pos ${k.catSet?'cat':''}" style="background:${m?m.color:'var(--t100-bg)'}${m?'':';color:var(--t100-fg)'}">${r.pos}</span>`;
     return `
-    <div class="serp-row ${r.our?'our':''}" data-dom="${r.dom}" data-typ="${r.typ}">
-      <span class="serp-pos" style="background:${TYP_META[r.typ].color}" title="${TYP_META[r.typ].name} · правый клик — изменить категорию">${r.pos}</span>
+    <div class="serp-row ${r.our?'our':''} ${wide?'':'stack'}" data-dom="${r.dom}" data-typ="${c.cat||''}" data-why="${esc(c.why||'')}">
+      ${wide ? pos : `<div class="serp-meta">${pos}${chip}</div>`}
       <div class="serp-body">
         <div class="serp-title"><span class="fav" style="background:hsl(${hashStr(r.dom)%360} 42% 46%)"><i>${r.dom[0].toUpperCase()}</i><img src="https://www.google.com/s2/favicons?domain=${r.dom}&amp;sz=32" alt="" loading="lazy" onload="this.classList.add('ok')"></span>${esc(r.title)}</div>
-        <div class="serp-url"><span class="su-text"><b>${r.dom}</b>${r.path}</span></div>
+        <div class="serp-url"><span class="su-text"><b>${r.dom}</b>${esc(r.path)}</span></div>
       </div>
+      ${wide?`<div class="serp-cat">${chip}</div>`:''}
     </div>`;
   }).join('');
 }
@@ -3312,6 +3412,8 @@ function renderSerpModal(){
   /* «Последние N»: N последних доступных срезов (с учётом периода и частоты) одним кликом */
   const lastNIds = n => sampledModalDates().slice(-n).map(md=>md.id);
   const isLastN = n => { const ids = lastNIds(n); return ids.length===dates.length && ids.every(id=>dates.includes(id)); };
+  const wide = dates.length===1 && document.documentElement.clientWidth>=640; /* один срез — категория отдельной колонкой */
+  const ai = serpState.cat==='ai';
   const cols = MODAL_DATES.filter(md=>dates.includes(md.id)).map(md=>{
     const p = modalPos(k, md); const b = band(p);
     /* реклама в этом срезе: для срезов матрицы — из данных ключа, для архивных — детерминированно */
@@ -3321,11 +3423,14 @@ function renderSerpModal(){
     const adsStrip = hasAds
       ? `<div class="sm-ads" title="Рекламная выдача показывалась над органическими результатами"><span class="admark">${I.gads}</span>Реклама · ${adsN} объявлени${adsN===2?'я':adsN>4?'й':'я'} над результатами</div>`
       : `<div class="sm-ads none">Без рекламы в выдаче</div>`;
-    return `<div class="sm-col">
+    const acts = ai ? `<button class="sm-act" title="Разметить все ключи среза">Весь срез</button><button class="sm-act" title="Проверить этот ключ с текущими промптами">Пересчитать заново</button>` : '';
+    const catHead = wide || ai ? `<div class="sm-cat-h">${acts}${wide?`<span class="sm-cat-l">Категория сайта</span>`:''}</div>` : '';
+    return `<div class="sm-col ${wide?'wide':''}">
       <div class="sm-col-h"><b>${md.d}</b>${md.t?`<span class="t">${md.t}</span>`:''}<span class="dw2">${md.w}</span>${md.arch?'<span class="t">архив</span>':''}
         <span class="ourpos ${b||'none'}" title="Наша позиция в этом срезе">${p==null?'—':(p==='na'?'н/д':p)}</span></div>
       ${adsStrip}
-      <div class="sm-list">${serpColRows(serpForDate(k,md).list)}</div>
+      ${catHead}
+      <div class="sm-list">${serpColRows(k, serpForDate(k,md).list, wide)}</div>
     </div>`;
   }).join('');
   smBox.innerHTML = `
@@ -3343,9 +3448,25 @@ function renderSerpModal(){
         </span>
         <span class="sm-sep"></span>
         ${[5,10].map(n=>`<button class="lastn ${isLastN(n)?'active':''}" data-n="${n}" title="Показать ${n} последних срезов">Последние ${n}</button>`).join('')}
+        <span class="sm-sep"></span>
+        <span class="sm-seg-l" id="smSegL">Категории:</span>
+        <span class="sm-seg" role="group" aria-labelledby="smSegL">
+          <button data-cat-mode="man" class="${ai?'':'active'}" aria-pressed="${!ai}">Ручные</button><button data-cat-mode="ai" class="${ai?'active':''}" aria-pressed="${ai}">AI</button>
+        </span>
       </div>
     </div>
     <div class="sm-cols">${cols}</div>`;
+  smBox.querySelectorAll('[data-cat-mode]').forEach(b=> b.onclick = ()=>{ closeTypMenu(); serpState.cat = b.dataset.catMode; renderSerpModal(); });
+  smBox.querySelector('.sm-cols').onscroll = closeTypMenu;
+  smBox.querySelectorAll('[data-cat]').forEach(b=> b.onclick = e=>{
+    e.stopPropagation();
+    const was = b.classList.contains('open');
+    closeTypMenu();
+    if(was) return; /* повторный клик закрывает список */
+    const row = b.closest('.serp-row'), q = b.getBoundingClientRect();
+    showTypMenu(row.dataset.dom, row.dataset.typ, q.left, q.bottom+4, row.dataset.why, q.top);
+    b.classList.add('open'); b.setAttribute('aria-expanded','true');
+  });
   document.getElementById('smClose').onclick = closeSerp;
   smBox.querySelectorAll('.lastn').forEach(b=> b.onclick = ()=>{
     serpState.dates = lastNIds(+b.dataset.n);
@@ -3354,7 +3475,7 @@ function renderSerpModal(){
   /* разметка топов: правый клик по позиции — меню категорий сайта */
   smBox.querySelectorAll('.serp-row[data-dom]').forEach(row=> row.oncontextmenu = e=>{
     e.preventDefault();
-    showTypMenu(row.dataset.dom, row.dataset.typ, e.clientX, e.clientY);
+    showTypMenu(row.dataset.dom, row.dataset.typ, e.clientX, e.clientY, row.dataset.why);
   });
   /* кросс-подсветка: hover по сайту подсвечивает этот же домен в остальных колонках */
   smBox.querySelectorAll('.serp-row[data-dom]').forEach(row=>{
@@ -3414,7 +3535,7 @@ function renderDetail(gi,ki,di){
 }
 
 function openSerp(gi,ki,di){
-  serpState = {gi, ki, dates:['m'+di], range:{from: DATES[0].iso, to: DATES[DATES.length-1].iso}, sampling:'all'};
+  serpState = {gi, ki, dates:['m'+di], range:{from: DATES[0].iso, to: DATES[DATES.length-1].iso}, sampling:'all', cat: GROUPS[gi].keys[ki].catSet ? 'ai' : 'man'};
   renderSerpModal();
   serpModal.classList.add('open'); drawerBack.classList.add('open');
 }
