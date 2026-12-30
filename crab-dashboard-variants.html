@@ -1058,6 +1058,60 @@ body.ai-open .home-page td.hname .scount{min-width:0;overflow:hidden;text-overfl
 .cm-input.err{border-color:var(--down)}
 .cm-foot{display:flex;justify-content:flex-end;gap:9px;margin-top:14px}
 
+/* модалка «Расширить семантику»: параметры подбора + пожелания; пояснения — в «?» */
+.sem-box:focus{outline:none}
+.sem-box{width:1000px;max-height:calc(100vh - 48px);overflow-y:auto;padding:20px 22px 22px}
+.sem-box .cm-title{font-size:16px;margin-bottom:14px;align-items:flex-start;line-height:1.35}
+.sem-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sem-col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sem-foot{display:flex;align-items:center;justify-content:flex-end;gap:16px;margin-top:16px}
+.sem-sub{font-size:12.5px;color:var(--text-2)}
+.sem-b{border:1px solid var(--border);border-radius:10px;padding:14px 16px 16px}
+.sem-b.grow{flex:1;display:flex;flex-direction:column}
+#semStop{flex:1;display:flex;flex-direction:column}
+#semStop .sem-words{flex:1;align-content:flex-start}
+.sem-wish{margin-top:12px}
+.sem-b h4{font-size:13.5px;font-weight:750;margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sem-r{display:grid;grid-template-columns:128px 1fr;gap:0 12px;align-items:center;min-height:34px}
+.sem-r + .sem-r{margin-top:8px}
+.sem-l{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--text-2)}
+.sem-q{width:16px;height:16px;flex:none;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid var(--border-strong);color:var(--text-2);font-size:10px;font-weight:700;line-height:1;cursor:help}
+.sem-q:hover,.sem-q:focus-visible{background:var(--text);border-color:var(--text);color:var(--surface)}
+.sem-checks{display:flex;flex-wrap:wrap;gap:9px 22px}
+.sem-c{display:inline-flex;align-items:center;gap:7px;font-size:13px}
+.sem-c label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.sem-c input{width:16px;height:16px;accent-color:var(--accent);cursor:pointer}
+.sem-seg{display:inline-flex;gap:2px;border:1px solid var(--border);border-radius:8px;padding:2px;background:var(--bg);justify-self:start}
+.sem-seg label{position:relative;cursor:pointer}
+.sem-seg input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.sem-seg span{display:block;padding:5px 11px;border-radius:6px;font-size:12.5px;font-weight:600;color:var(--text-2);white-space:nowrap}
+.sem-seg label:hover span{color:var(--text)}
+.sem-seg input:checked + span{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.sem-seg input:focus-visible + span{outline:2px solid var(--accent);outline-offset:1px}
+.sem-num{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-2)}
+.sem-num .cm-input{width:74px;padding:7px 10px;font-variant-numeric:tabular-nums}
+.sem-num .cm-input.wide{width:112px}
+.sem-words{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border:1px solid var(--border);background:var(--bg);border-radius:8px;padding:8px}
+.sem-words:focus-within{border-color:var(--accent)}
+.sem-w{display:inline-flex;align-items:center;gap:4px;height:26px;border-radius:6px;padding:0 4px 0 9px;font-size:12.5px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text)}
+.sem-w button{width:18px;height:18px;border-radius:4px;color:var(--text-2);font-size:11px;line-height:1}
+.sem-w button:hover{background:var(--bg);color:var(--text)}
+.sem-words input{flex:1;min-width:130px;height:26px;border:none;background:transparent;outline:none;font-size:12.5px;color:var(--text);padding:0 4px}
+.sem-words input::placeholder,.sem-ta::placeholder{color:var(--text-2);opacity:1}
+.sem-sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px;font-size:12px;color:var(--text-2)}
+.sem-s{height:26px;border-radius:6px;padding:0 9px;font-size:12.5px;border:1px dashed var(--border-strong);color:var(--text-2)}
+.sem-s:hover{border-style:solid;color:var(--text);background:var(--bg)}
+.sem-ta{display:block;height:64px;min-height:64px;resize:vertical;font-family:inherit;line-height:1.45}
+.sem-vars{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sem-v{height:26px;border:1px solid var(--border);border-radius:6px;padding:0 8px;font-size:12px;color:var(--text-2);background:var(--surface)}
+.sem-v:hover{border-color:var(--border-strong);color:var(--text)}
+.sem-go{justify-content:center;padding:11px 28px;font-size:13px}
+.sem-go:disabled{opacity:.45;cursor:not-allowed}
+.sem-tip{position:fixed;z-index:400;max-width:290px;background:var(--text);color:var(--surface);font-size:12px;line-height:1.45;padding:9px 12px;border-radius:8px;box-shadow:var(--shadow-lg);pointer-events:none;white-space:pre-line}
+.sem-wand{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:6px;color:#6C5CE7}
+.sem-wand:hover{background:var(--border)}
+.super-head .sem-wand{margin-left:-2px}
+
 .serp-modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:95;padding:24px;pointer-events:none}
 .serp-modal.open{display:flex}
 .sm-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-lg);width:auto;min-width:380px;max-width:96vw;max-height:90vh;display:flex;flex-direction:column;overflow:hidden;pointer-events:auto}
@@ -1891,6 +1945,7 @@ button.pj-chip.sel b,button.pj-chip.sel svg{color:var(--surface)}
   <input class="cm-input" id="cmInput" type="text" placeholder="Адрес сайта конкурента, например competitor.ru" autocomplete="off" spellcheck="false">
   <div class="cm-foot"><button class="btn secondary" id="cmCancel">Отмена</button><button class="btn primary" id="cmShow">Показать позиции</button></div>
 </div></div>
+<div class="comp-modal" id="semModal" role="dialog" aria-modal="true" aria-labelledby="semTitle"><div class="cm-box sem-box" id="semBox" tabindex="-1"></div></div>
 
 
 <script>
@@ -2245,6 +2300,7 @@ const I = {
   pos:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 17V8M8 17V3M13 17v-6M18 17V6"/></svg>',
   eye:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 10s3-5.5 8-5.5S18 10 18 10s-3 5.5-8 5.5S2 10 2 10z"/><circle cx="10" cy="10" r="2.2"/></svg>',
   gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>',
+  wand:'<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 14l7.5-7.5M8 5l3 3M12.5 1.5v3M11 3h3M4 2v2.4M2.8 3.2h2.4M13 10.5v2.4M11.8 11.7h2.4"/></svg>',
   play:'<svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.5l8 4.5-8 4.5v-9z"/></svg>',
   refresh:'<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 7a5 5 0 1 1-1.5-3.5M12 1v3h-3"/></svg>',
   vs:'<svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12V6M7 12V2M12 12V8"/></svg>',
@@ -2956,7 +3012,7 @@ function renderWorksheet(v){
         <span class="gname">${esc(g.name)}</span>
         <a class="gurl" href="#" onclick="return false" title="Целевая страница группы">${I.link}<span class="gurl-t">${g.url}</span></a>
         <button class="gact gedit" title="Редактировать URL группы">✎</button>
-      </div><span class="gcount gcount-abs"><span class="gcal" title="Группа добавлена в проект: ${g.added||'—'}">${I.cal}</span>${g.keys.length} ключ${g.keys.length>4?'ей':'а'}</span></td></tr>`;
+      </div><span class="gcount gcount-abs">${ENGINE==='ya'?`<button class="gact sem-wand" data-sem="group:${cgi}" title="Расширить семантику группы" aria-label="Расширить семантику группы">${I.wand}</button>`:''}<span class="gcal" title="Группа добавлена в проект: ${g.added||'—'}">${I.cal}</span>${g.keys.length} ключ${g.keys.length>4?'ей':'а'}</span></td></tr>`;
     const rows = g.keys.map((k,ki)=>{
       const cells = DATES.map((_,i)=> !VIS.has(i)?'':`<td class="pos ${i===LASTV?'last':''}">${cellHtml(k,i,cgi,ki)}</td>`).join('');
       const rel = k.relUrl ? (()=>{
@@ -2995,6 +3051,7 @@ function renderWorksheet(v){
           ${sg.reg?`<span class="flag-ico" title="Регион: ${sg.reg.name}">${I.flags[sg.reg.f]}</span>`:''}
           <span class="scount">${sg.groups.length} групп${sg.groups.length===1?'а':'ы'} · ${totalKeys} ключей</span>
           <span class="gspacer"></span>
+          ${ENGINE==='ya'?`<button class="gact sem-wand" data-sem="super:${si}" title="Расширить семантику супергруппы" aria-label="Расширить семантику супергруппы">${I.wand}</button>`:''}
           <button class="gact" title="Снять позиции супергруппы">${I.play}</button>
           <button class="gact" title="Настройки супергруппы">⋯</button>
         </div>
@@ -3011,6 +3068,7 @@ function renderWorksheet(v){
         <span class="sname">${esc(sg.name)}</span>
         ${sg.reg?`<span class="flag-ico" title="Регион: ${sg.reg.name}">${I.flags[sg.reg.f]}</span>`:''}
         <span class="scount">${sg.groups.length} групп${sg.groups.length===1?'а':'ы'} · ${totalKeys} ключей</span>
+        ${ENGINE==='ya'?`<button class="gact sem-wand" data-sem="super:${si}" title="Расширить семантику супергруппы" aria-label="Расширить семантику супергруппы">${I.wand}</button>`:''}
       </div></td></tr>`;
     const groupsHtml = sg.groups.map(g=>{ gi++; return groupBlock(g,gi,si); }).join('');
     return superRow+groupsHtml;
@@ -3136,6 +3194,7 @@ function renderDashboard(v){
         <div class="ph-actions">
           <button class="btn secondary" id="compBtn">${I.vs} Позиции конкурента</button>
           <button class="btn secondary">${I.dl} Экспорт</button>
+          ${MP.m.eng==='ya'?`<button class="btn secondary" data-sem="mon:0">${I.wand} Расширить семантику</button>`:''}
           <button class="btn primary">${I.play} Запустить мониторинг</button>
         </div>
       </div>
@@ -3236,6 +3295,118 @@ document.getElementById('cmShow').onclick = ()=>{
 cmInput.addEventListener('input', ()=>cmInput.classList.remove('err'));
 cmInput.addEventListener('keydown', e=>{ if(e.key==='Enter') document.getElementById('cmShow').click(); });
 compModal.addEventListener('click', e=>{ if(e.target===compModal) closeComp(); });
+
+/* ================= МОДАЛКА «РАСШИРИТЬ СЕМАНТИКУ» ================= */
+const semModal = document.getElementById('semModal'), semBox = document.getElementById('semBox');
+/* стоп-слова общие для мониторинга: add — действуют, sug — предложены анализом (слово → откуда взялось) */
+const SEM_STOP = {
+  add:['вакансии','реферат','торрент'],
+  sug:[['курсы','Встречается в 14 ключах, которые вы удалили после прошлых подборов'],
+       ['скачать','Часто встречается в Вордстате по вашим темам, но в ключах мониторинга его нет'],
+       ['авито','Встречается в 6 ключах, которые вы удалили после прошлых подборов']]
+};
+const SEM_VARS = [
+  ['группа','Название группы. При запуске на супергруппе или мониторинге – список групп'],
+  ['супергруппа','Название супергруппы. При запуске на мониторинге – список супергрупп'],
+  ['темообразующий_ключ','Первый ключ группы. При запуске на супергруппе или мониторинге – первые ключи всех групп'],
+  ['синоним','Ключ с тем же смыслом, но другими словами. Агент определяет сам'],
+  ['расширяющий_ключ','Темообразующий ключ с уточняющими словами. Агент определяет сам'],
+  ['стоп_слова','Стоп-слова этого мониторинга из поля выше']
+];
+let SEM = null, semFrom = null;
+const semQ = tip => `<button type="button" class="sem-q" data-semtip="${esc(tip)}" aria-label="Пояснение: ${esc(tip)}">?</button>`;
+function openSem(level, idx, from){
+  const g = level==='group' ? GROUPS[idx] : null;
+  const title = level==='group' ? `группы «${g.name}»` : level==='super' ? `супергруппы «${WORKSHEET[idx].name}»` : 'мониторинга';
+  SEM = {level, g, title}; semFrom = from;
+  const chk = (id,l,tip) => `<span class="sem-c"><label><input type="checkbox" id="${id}" checked>${l}</label>${tip?semQ(tip):''}</span>`;
+  const row = (l,tip,body) => `<div class="sem-r"><div class="sem-l">${l}${tip?semQ(tip):''}</div>${body}</div>`;
+  const deep = level!=='group';
+  const minTip = g ? `От темообразующего ключа. Для «${g.keys[0].kw}» 1% – это ${Math.ceil(g.keys[0].wse/100).toLocaleString('ru-RU')}.` : 'От темообразующего ключа каждой группы.';
+  semBox.innerHTML = `
+    <div class="cm-title"><span id="semTitle">Расширить семантику ${esc(title)}</span><button class="close" data-semclose aria-label="Закрыть">✕</button></div>
+    <div class="sem-grid"><div class="sem-col">
+    <section class="sem-b"><h4>Что искать</h4>
+      ${row('Ключи','',`<div class="sem-checks">
+        ${chk('semSyn','Синонимы','Тот же смысл другими словами.\nНапример: «биддер» → «автоматизация ставок»')}
+        ${chk('semExt','Расширяющие','Темообразующий ключ или синоним с уточняющими словами.\nНапример: «биддер» → «биддер для маркетплейсов»')}</div>`)}
+      ${deep?row('Создавать','',`<div class="sem-checks">
+        ${chk('semNewG','Группы','Когда ключам нужна отдельная страница и их не меньше трёх, агент предложит новую группу')}
+        ${level==='mon'?chk('semNewS','Супергруппы','Супергруппа – смысловой кластер или категория сайта. Если новые группы не подходят ни к одной из текущих, агент предложит новую'):''}</div>`):''}
+      ${deep?row('Кластеризация','По интенту – агент группирует ключи по смыслу.\nПо выдаче – в одну группу попадают ключи, у которых в топ-10 совпадают страницы. Для этого нужно снять выдачу, поэтому подбор идёт дольше и стоит дороже.',`<div class="sem-seg" role="radiogroup" aria-label="Кластеризация"><label><input type="radio" name="semCl" value="intent" checked><span>По интенту</span></label><label><input type="radio" name="semCl" value="serp"><span>По выдаче</span></label></div>`):''}
+    </section>
+    <section class="sem-b"><h4>Отбор</h4>
+      ${row('Точная частотка',minTip+'\nВерхний предел нужен, если ищете только низкочастотные ключи.',`<div class="sem-num"><label for="semMin">от</label><input class="cm-input" id="semMin" type="number" min="0" max="100" step="0.5" value="1"><span>%</span><label for="semMax">до</label><input class="cm-input wide" id="semMax" type="number" min="1" placeholder="без предела" aria-label="Верхний предел точной частотки"></div>`)}
+      ${row(`<label for="semLim">Максимум</label>`,(deep?'На каждую группу. ':'')+'Агент оставит самые частотные из подходящих. Если подходящих меньше, добирать не будет.',`<div class="sem-num"><input class="cm-input" id="semLim" type="number" min="1" max="200" value="30"></div>`)}
+      ${row('Неявные дубли','Ключи, которые отличаются только порядком слов, окончаниями, предлогами или местоимениями. Останется самый частотный.\nНапример: «биддер для директа» и «директ биддер»',chk('semDup','Убирать'))}
+    </section>
+    </div><div class="sem-col">
+    <section class="sem-b grow"><h4><label for="semWord">Стоп-слова</label>${semQ('Ключи с этими словами в любой форме не предлагаются. Слова с плюсом Crab предлагает по анализу мониторинга.\nСписок общий для мониторинга и сохраняется.')}</h4>
+      <div id="semStop"></div>
+    </section>
+    </div></div>
+    <section class="sem-b sem-wish"><h4><label for="semWish">Пожелания агенту</label></h4>
+      <textarea class="cm-input sem-ta" id="semWish" placeholder="Больше вопросов «как» и «зачем». Без обучения профессии и чужих сервисов"></textarea>
+      <div class="sem-vars">${SEM_VARS.map(([v,tip])=>`<button type="button" class="sem-v" data-semvar="${v}" data-semtip="${esc(tip)}">{{${v}}}</button>`).join('')}</div>
+    </section>
+    <div class="sem-foot"><span class="sem-sub">Все параметры необязательны, можно сразу запускать</span><button class="btn primary sem-go" id="semGo">Запустить</button></div>`;
+  semStopRender(); semSync();
+  semModal.classList.add('open'); semBox.scrollTop = 0;
+  semBox.focus({preventScroll:true});
+}
+function closeSem(){ if(!semModal.classList.contains('open')) return; semModal.classList.remove('open'); semTipHide(); if(semFrom && semFrom.isConnected) semFrom.focus({preventScroll:true}); }
+function semStopRender(focus){
+  const el = semBox.querySelector('#semStop');
+  el.innerHTML = `<div class="sem-words">${SEM_STOP.add.map((w,i)=>`<span class="sem-w">${esc(w)}<button type="button" data-semdel="${i}" aria-label="Убрать «${esc(w)}»">✕</button></span>`).join('')}<input id="semWord" placeholder="Добавить слово" autocomplete="off"></div>
+    ${SEM_STOP.sug.length?`<div class="sem-sug">${SEM_STOP.sug.map(([w,why],i)=>`<button type="button" class="sem-s" data-semsug="${i}" data-semtip="${esc(why)}">+ ${esc(w)}</button>`).join('')}</div>`:''}`;
+  if(focus) el.querySelector('#semWord').focus();
+}
+function semAddWords(s){ s.split(/[,;\n]/).map(x=>x.trim().toLowerCase()).filter(Boolean).forEach(w=>{ if(!SEM_STOP.add.includes(w)) SEM_STOP.add.push(w); SEM_STOP.sug = SEM_STOP.sug.filter(x=>x[0]!==w); }); }
+function semSync(){
+  const go = semBox.querySelector('#semGo'), ok = semBox.querySelector('#semSyn').checked || semBox.querySelector('#semExt').checked;
+  const ng = semBox.querySelector('#semNewG'), ns = semBox.querySelector('#semNewS');
+  if(ns){ ns.disabled = !ng.checked; if(!ng.checked) ns.checked = false; } /* супергруппа без новых групп не создаётся */
+  go.disabled = !ok; go.textContent = ok ? 'Запустить' : 'Выберите, какие ключи искать';
+}
+semBox.addEventListener('input', semSync);
+semBox.addEventListener('keydown', e=>{
+  if(e.target.id!=='semWord') return;
+  if((e.key==='Enter' || e.key===',') && e.target.value.trim()){ e.preventDefault(); semAddWords(e.target.value); semStopRender(true); }
+  else if(e.key==='Backspace' && !e.target.value && SEM_STOP.add.length){ SEM_STOP.add.pop(); semStopRender(true); }
+});
+semModal.addEventListener('click', e=>{
+  const b = e.target.closest('button');
+  if(e.target===semModal || (b && 'semclose' in b.dataset)) return closeSem();
+  if(!b){ if(e.target.classList.contains('sem-words')) semBox.querySelector('#semWord').focus(); return; }
+  const d = b.dataset;
+  if(d.semdel!=null){ SEM_STOP.add.splice(+d.semdel,1); semTipHide(); semStopRender(true); }
+  else if(d.semsug!=null){ semAddWords(SEM_STOP.sug[+d.semsug][0]); semTipHide(); semStopRender(true); }
+  else if(d.semvar){ const ta = semBox.querySelector('#semWish'); ta.setRangeText(`{{${d.semvar}}}`, ta.selectionStart, ta.selectionEnd, 'end'); ta.focus(); }
+  else if(b.id==='semGo'){
+    const w = semBox.querySelector('#semWord').value; if(w.trim()) semAddWords(w); closeSem(); /* демо: здесь запускается подбор */ }
+});
+/* кнопки запуска: перехват до обработчиков сворачивания групп */
+document.addEventListener('click', e=>{
+  const b = e.target.closest && e.target.closest('[data-sem]'); if(!b) return;
+  e.stopPropagation(); e.preventDefault();
+  const [level, i] = b.dataset.sem.split(':'); openSem(level, +i, b);
+}, true);
+document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSem(); });
+/* плавающая подсказка «?» и переменных: не режется прокруткой модалки */
+let semTipEl = null;
+function semTipHide(){ if(semTipEl){ semTipEl.remove(); semTipEl = null; } }
+function semTipShow(el){
+  if(semTipEl && semTipEl._for===el) return;
+  semTipHide();
+  const t = document.createElement('div'); t.className = 'sem-tip'; t.setAttribute('role','tooltip'); t._for = el; t.textContent = el.dataset.semtip;
+  document.body.appendChild(t);
+  const r = el.getBoundingClientRect(), w = t.offsetWidth, h = t.offsetHeight;
+  t.style.left = Math.max(8, Math.min(r.left+r.width/2-w/2, innerWidth-w-8))+'px';
+  t.style.top = (r.bottom+8+h > innerHeight-8 ? r.top-h-8 : r.bottom+8)+'px';
+  semTipEl = t;
+}
+['mouseover','focusin'].forEach(ev=>document.addEventListener(ev, e=>{ const el = e.target.closest && e.target.closest('[data-semtip]'); el ? semTipShow(el) : semTipHide(); }));
+semBox.addEventListener('scroll', semTipHide);
 
 /* ================= SWAP POPOVER: смена релевантной страницы ================= */
 const PAGE_TITLES = {
